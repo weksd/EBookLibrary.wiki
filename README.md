@@ -42,4 +42,41 @@
 ### Импорт из CSV
 
 CSV-файл должен содержать следующие колонки:
-TitleAuthor,Genre,Year,FilePath
+Title
+Author
+Genre
+Year
+FilePath
+
+### Резервное копирование
+
+Рекомендуется регулярно создавать резервные копии через кнопку "Резервная копия". База данных сохраняется в ZIP-архив.
+
+### Восстановление
+
+При восстановлении из ZIP-архива текущая база данных полностью заменяется. Приложение автоматически перезапустится.
+
+## Структура проекта
+
+EBookLibrary/
+├── App.xaml - точка входа в приложение
+├── App.xaml.cs - логика запуска
+├── MainWindow.xaml - главное окно
+├── MainWindow.xaml.cs - логика главного окна
+├── Models/
+│ ├── Book.cs - модель книги
+│ └── User.cs - модель пользователя
+├── Services/
+│ ├── DatabaseService.cs - работа с SQLite
+│ ├── AuthService.cs - авторизация и регистрация
+│ ├── BookService.cs - управление книгами
+│ ├── CsvService.cs - импорт и экспорт CSV
+│ ├── BackupService.cs - резервное копирование
+│ └── Logger.cs - логирование
+└── Views/
+├── LoginWindow.xaml - окно входа
+├── LoginWindow.xaml.cs
+├── RegisterWindow.xaml - окно регистрации
+├── RegisterWindow.xaml.cs
+├── BookEditWindow.xaml - окно добавления/редактирования книги
+└── BookEditWindow.xaml.cs
